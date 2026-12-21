@@ -4,6 +4,9 @@ import { useEngine, useNow, useUi } from '../store/useEngine.js';
 import { MinHeap } from '../dsa/MinHeap.js';
 import { Quadtree } from '../dsa/Quadtree.js';
 import { buildPath, dijkstra } from '../dsa/Graph.js';
+import { Stack } from '../dsa/Stack.js';
+import { Queue } from '../dsa/Queue.js';
+import { LinkedList } from '../dsa/LinkedList.js';
 import { accessNode } from '../dsa/routing.js';
 import { WEIGHTS } from '../dsa/matching.js';
 import { BOUNDS } from '../data/city.js';
@@ -12,12 +15,28 @@ import { DecisionTable, marksFor, Pipeline, ScoreBreakdown } from '../components
 import { GraphOverlay, QuadtreeOverlay } from '../components/overlays.jsx';
 import { duration, Empty, num, PageHead, Panel, Segmented } from '../components/ui.jsx';
 
-const TABS = [['heap', 'Min-heap'], ['quadtree', 'Quadtree'], ['dijkstra', 'Dijkstra'], ['matching', 'Greedy matching']];
+const TABS = [
+  ['heap', 'Min-heap'],
+  ['quadtree', 'Quadtree'],
+  ['dijkstra', 'Dijkstra'],
+  ['matching', 'Greedy matching'],
+  ['stack', 'Stack'],
+  ['queue', 'Queue'],
+  ['list', 'Linked list'],
+];
 
 export default function Lab() {
   const { param, go } = useUi();
   const tab = TABS.some(([id]) => id === param) ? param : 'heap';
-  const View = { heap: HeapLab, quadtree: QuadtreeLab, dijkstra: DijkstraLab, matching: MatchingLab }[tab];
+  const View = {
+    heap: HeapLab,
+    quadtree: QuadtreeLab,
+    dijkstra: DijkstraLab,
+    matching: MatchingLab,
+    stack: StackLab,
+    queue: QueueLab,
+    list: LinkedListLab,
+  }[tab];
   return (
     <>
       <PageHead title="DSA Lab" note="Step through the same structures the app runs on. Nothing here changes your data.">
@@ -312,5 +331,298 @@ function MatchingLab() {
       <h2 className="section-title">Decisions for this donation</h2>
       <DecisionTable match={match} />
     </>
+  );
+}
+
+function StackLab() {
+  const [stack] = useState(() => {
+    const s = new Stack(8);
+    s.push('Bread (12 kg)');
+    s.push('Rice (20 kg)');
+    s.push('Milk (8 L)');
+    return s;
+  });
+  const [input, setInput] = useState('');
+  const [log, setLog] = useState('LIFO: Last-In, First-Out');
+  const [, setTick] = useState(0);
+  const refresh = () => setTick((t) => t + 1);
+
+  const items = stack.toArray();
+
+  return (
+    <div className="split">
+      <Panel title={`Stack (size ${stack.size()} / 8)`}>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Item to push..."
+            style={{ flex: 1, minWidth: 160, padding: '6px 10px' }}
+          />
+          <button
+            className="btn"
+            onClick={() => {
+              const val = input.trim() || `Item #${stack.size() + 1}`;
+              stack.push(val);
+              setInput('');
+              setLog(`Pushed "${val}" onto top of stack`);
+              refresh();
+            }}
+          >
+            Push
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              const val = stack.pop();
+              setLog(val !== undefined ? `Popped "${val}" from top` : 'Stack is empty');
+              refresh();
+            }}
+            disabled={stack.isEmpty()}
+          >
+            Pop
+          </button>
+          <button
+            className="btn"
+            onClick={() => setLog(stack.peek() !== undefined ? `Top item: "${stack.peek()}"` : 'Stack is empty')}
+            disabled={stack.isEmpty()}
+          >
+            Peek
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              stack.clear();
+              setLog('Cleared stack');
+              refresh();
+            }}
+            disabled={stack.isEmpty()}
+          >
+            Clear
+          </button>
+        </div>
+        <p className="muted" style={{ marginBottom: 12 }}>{log}</p>
+        {items.length === 0 ? (
+          <Empty title="Stack is empty" note="Push an item to see LIFO ordering." />
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {items.map((item, i) => (
+              <div
+                key={`${item}-${i}`}
+                style={{
+                  padding: '8px 12px',
+                  border: '1px solid var(--line)',
+                  borderRadius: 6,
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  background: i === 0 ? 'var(--accent-soft, rgba(59,130,246,0.12))' : 'transparent',
+                }}
+              >
+                <span>{item}</span>
+                <span className="muted">{i === 0 ? 'TOP' : `#${items.length - i}`}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </Panel>
+      <Complexity rows={[['Push', 'O(1)'], ['Pop', 'O(1)'], ['Peek', 'O(1)'], ['Space', 'O(N)']]}>
+        A Stack follows Last-In, First-Out (LIFO). Useful for undo history and backtracking.
+      </Complexity>
+    </div>
+  );
+}
+
+function QueueLab() {
+  const [queue] = useState(() => {
+    const q = new Queue();
+    q.enqueue('Van #1 -> Hope Kitchen');
+    q.enqueue('Van #2 -> City Shelter');
+    q.enqueue('Van #3 -> St. Jude');
+    return q;
+  });
+  const [input, setInput] = useState('');
+  const [log, setLog] = useState('FIFO: First-In, First-Out');
+  const [, setTick] = useState(0);
+  const refresh = () => setTick((t) => t + 1);
+
+  const items = queue.toArray();
+
+  return (
+    <div className="split">
+      <Panel title={`Queue (size ${queue.size()})`}>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Dispatch to enqueue..."
+            style={{ flex: 1, minWidth: 160, padding: '6px 10px' }}
+          />
+          <button
+            className="btn"
+            onClick={() => {
+              const val = input.trim() || `Dispatch #${queue.size() + 1}`;
+              queue.enqueue(val);
+              setInput('');
+              setLog(`Enqueued "${val}" at rear`);
+              refresh();
+            }}
+          >
+            Enqueue
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              const val = queue.dequeue();
+              setLog(val !== undefined ? `Dequeued "${val}" from front` : 'Queue is empty');
+              refresh();
+            }}
+            disabled={queue.isEmpty()}
+          >
+            Dequeue
+          </button>
+          <button
+            className="btn"
+            onClick={() => setLog(queue.peek() !== undefined ? `Front item: "${queue.peek()}"` : 'Queue is empty')}
+            disabled={queue.isEmpty()}
+          >
+            Peek
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              queue.clear();
+              setLog('Cleared queue');
+              refresh();
+            }}
+            disabled={queue.isEmpty()}
+          >
+            Clear
+          </button>
+        </div>
+        <p className="muted" style={{ marginBottom: 12 }}>{log}</p>
+        {items.length === 0 ? (
+          <Empty title="Queue is empty" note="Enqueue an item to see FIFO ordering." />
+        ) : (
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {items.map((item, i) => (
+              <div
+                key={`${item}-${i}`}
+                style={{
+                  padding: '8px 12px',
+                  border: '1px solid var(--line)',
+                  borderRadius: 6,
+                  background: i === 0 ? 'var(--accent-soft, rgba(16,185,129,0.12))' : 'transparent',
+                }}
+              >
+                <div className="muted" style={{ fontSize: 11 }}>{i === 0 ? 'FRONT' : i === items.length - 1 ? 'REAR' : `#${i + 1}`}</div>
+                <div>{item}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Panel>
+      <Complexity rows={[['Enqueue', 'O(1)'], ['Dequeue', 'O(1) amortized'], ['Peek', 'O(1)'], ['Space', 'O(N)']]}>
+        A Queue follows First-In, First-Out (FIFO) using a head pointer to avoid shifting on every dequeue.
+      </Complexity>
+    </div>
+  );
+}
+
+function LinkedListLab() {
+  const [list] = useState(() => {
+    const l = new LinkedList();
+    l.append('Donation #101');
+    l.append('Matched -> Hope Kitchen');
+    l.append('Dispatched Van #1');
+    return l;
+  });
+  const [input, setInput] = useState('');
+  const [log, setLog] = useState('Singly Linked List with head and tail pointers');
+  const [, setTick] = useState(0);
+  const refresh = () => setTick((t) => t + 1);
+
+  const items = list.toArray();
+
+  return (
+    <div className="split">
+      <Panel title={`Linked List (size ${list.size()})`}>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Node value..."
+            style={{ flex: 1, minWidth: 160, padding: '6px 10px' }}
+          />
+          <button
+            className="btn"
+            onClick={() => {
+              const val = input.trim() || `Node #${list.size() + 1}`;
+              list.append(val);
+              setInput('');
+              setLog(`Appended "${val}" at tail`);
+              refresh();
+            }}
+          >
+            Append
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              const val = input.trim() || `Node #${list.size() + 1}`;
+              list.prepend(val);
+              setInput('');
+              setLog(`Prepended "${val}" at head`);
+              refresh();
+            }}
+          >
+            Prepend
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              const val = list.removeFirst();
+              setLog(val !== undefined ? `Removed head "${val}"` : 'List is empty');
+              refresh();
+            }}
+            disabled={list.isEmpty()}
+          >
+            Remove Head
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              list.clear();
+              setLog('Cleared linked list');
+              refresh();
+            }}
+            disabled={list.isEmpty()}
+          >
+            Clear
+          </button>
+        </div>
+        <p className="muted" style={{ marginBottom: 12 }}>{log}</p>
+        {items.length === 0 ? (
+          <Empty title="Linked List is empty" note="Append or prepend a node to build the chain." />
+        ) : (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            {items.map((item, i) => (
+              <div key={`${item}-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ padding: '8px 12px', border: '1px solid var(--line)', borderRadius: 6 }}>
+                  <div className="muted" style={{ fontSize: 11 }}>
+                    {i === 0 && i === items.length - 1 ? 'HEAD / TAIL' : i === 0 ? 'HEAD' : i === items.length - 1 ? 'TAIL' : `NODE ${i}`}
+                  </div>
+                  <div>{item}</div>
+                </div>
+                {i < items.length - 1 && <span className="muted">-&gt;</span>}
+              </div>
+            ))}
+            <span className="muted">-&gt; null</span>
+          </div>
+        )}
+      </Panel>
+      <Complexity rows={[['Append (tail)', 'O(1)'], ['Prepend (head)', 'O(1)'], ['Remove head', 'O(1)'], ['Find', 'O(N)']]}>
+        A Singly Linked List links nodes sequentially via next pointers, with O(1) insertion at both ends.
+      </Complexity>
+    </div>
   );
 }

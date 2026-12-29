@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Rescue Network — RVCE Experiential Learning Report</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm 15mm 12mm 15mm; }
+    * { box-sizing: border-box; font-family: 'Times New Roman', Times, serif !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #161d29;
+      font-family: 'Times New Roman', Times, serif;
+      font-variant-numeric: lining-nums;
+      font-size: 9.7pt;
+      line-height: 1.37;
+    }
+    .page {
+      width: 100%;
+      height: 272mm;
+      page-break-after: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; }
+
+    /* RUNNING HEADER & FOOTER */
+    .r-head {
+      text-align: center;
+      font-size: 9pt;
+      color: #13345c;
+      padding-bottom: 5px;
+      border-bottom: 0.75px solid #cbd5e1;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .content {
+      flex: 1;
+      min-height: 0;
+    }
+    .r-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      color: #334155;
+      border-top: 0.75px solid #cbd5e1;
+      padding-top: 5px;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+    .r-foot .pg {
+      color: #13345c;
+      font-weight: 700;
+    }
+
+    /* COVER PAGE */
+    .cover {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px 8px;
+    }
+    .cover .college {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #13345c;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .cover .city {
+      font-size: 12.5pt;
+      color: #1f2937;
+      margin-bottom: 18px;
+    }
+    .cover .logo {
+      margin: 0 auto 20px auto;
+    }
+    .cover .el-title {
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #13345c;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .cover .ay {
+      font-size: 11.5pt;
+      margin-bottom: 14px;
+      color: #1f2937;
+    }
+    .cover .theme {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 22px;
+      letter-spacing: 0.3px;
+    }
+    .cover .proj-title {
+      font-size: 24pt;
+      font-weight: 700;
+      color: #13345c;
+      margin-bottom: 8px;
+    }
+    .cover .proj-sub {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 28px;
+      line-height: 1.35;
+      max-width: 92%;
+    }
+    .cover .tbl-label {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #13345c;
+      margin: 14px 0 6px 0;
+    }
+    .cover table {
+      width: 92%;
+      margin: 0 auto 14px auto;
+      font-size: 10.5pt;
+    }
+    .cover td:first-child {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .cover th, .cover td {
+      text-align: center;
+      padding: 8px 10px;
+    }
+
+    /* TYPOGRAPHY */
+    h2.sec {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #13345c;
+      margin: 0 0 8px 0;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #13345c;
+    }
+    h3.sub {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #13345c;
+      margin: 8.5px 0 4px 0;
+    }
+    p {
+      margin: 0 0 6px 0;
+      text-align: justify;
+    }
+    ul {
+      margin: 2px 0 7px 0;
+      padding-left: 19px;
+    }
+    li {
+      margin-bottom: 2.5px;
+      text-align: justify;
+    }
+
+    /* TABLES */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px 0;
+      font-size: 9.3pt;
+      line-height: 1.3;
+    }
+    th {
+      background: #13345c;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 4.5px 7px;
+      border: 1px solid #13345c;
+    }
+    td {
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* CALLOUT & EQUATIONS */
+    .callout {
+      border: 1.2px solid #13345c;
+      background: #f1f5fa;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-size: 9.8pt;
+      line-height: 1.4;
+      color: #13345c;
+    }
+    .eq {
+      text-align: center;
+      font-weight: 700;
+      font-size: 11pt;
+      color: #13345c;
+      margin: 9px 0;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border-left: 3px solid #13345c;
+    }
+
+    /* FIGURES */
+    .fig {
+      text-align: center;
+      margin: 10px 0;
+    }
+    .fig img {
+      max-width: 100%;
+      max-height: 270px;
+      object-fit: contain;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+    }
+    .fig-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .fig-dual img {
+      width: 100%;
+      max-height: 205px;
+      object-fit: contain;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+    }
+    .fig-cap {
+      font-size: 9.2pt;
+      font-style: italic;
+      color: #13345c;
+      font-weight: 600;
+      margin-top: 4px;
+      text-align: center;
+    }
+    .refs p {
+      font-size: 9.4pt;
+      line-height: 1.38;
+      margin-bottom: 5.5px;
+      padding-left: 22px;
+      text-indent: -22px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+  <div class="page cover">
+    <div class="college">RV COLLEGE OF ENGINEERING</div>
+    <div class="city">Bengaluru – 560 059</div>
+
+    <div class="logo">
+      <img src="rv_logo.png" alt="RV College of Engineering Logo" style="width:128px; height:128px; object-fit:contain;" />
+    </div>
+
+    <div class="el-title">REPORT ON EXPERIENTIAL LEARNING – SEMESTER III</div>
+    <div class="ay">Academic Year 2026–27</div>
+    <div class="theme">THEME: DATA STRUCTURES AND ALGORITHMS – SOCIAL IMPACT</div>
+
+    <div class="proj-title">Food Rescue Network</div>
+    <div class="proj-sub">Real-Time DSA-Driven Surplus Food Redistribution &amp; Route Optimization System</div>
+
+    <div class="tbl-label">Students Group</div>
+    <table>
+      <tr>
+        <th style="width:12%;">Sl. No.</th>
+        <th style="width:24%;">USN</th>
+        <th style="width:42%;">Name</th>
+        <th style="width:22%;">Programme</th>
+      </tr>
+      <tr><td>1</td><td style="font-family:'Segoe UI',Arial,sans-serif; font-variant-numeric:lining-nums tabular-nums;">1RV25CI165</td><td>SATYENDRA NAYAK K</td><td>CS (AI-ML)</td></tr>
+      <tr><td>2</td><td style="font-family:'Segoe UI',Arial,sans-serif; font-variant-numeric:lining-nums tabular-nums;">1RV25CI173</td><td>SHRIVISHNU S P</td><td>CS (AI-ML)</td></tr>
+      <tr><td>3</td><td style="font-family:'Segoe UI',Arial,sans-serif; font-variant-numeric:lining-nums tabular-nums;">1RV25CI149</td><td>ROHAN SATISH DODWAD</td><td>CS (AI-ML)</td></tr>
+    </table>
+
+    <div class="tbl-label">Project Evaluator</div>
+    <table>
+      <tr>
+        <th style="width:14%;">Sl. No.</th>
+        <th>Name of Evaluator</th>
+      </tr>
+      <tr><td>1</td><td><strong>Prof. Rajesh R M</strong></td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== PAGE 2: INTRODUCTION ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec">1. Introduction</h2>
+      <p>Food Rescue Network is an interactive web-based software simulation that demonstrates how surplus edible food from commercial donors—such as restaurants, bakeries, supermarkets, and caterers—can be redistributed to non-governmental organizations (NGOs) and shelters before spoilage. Rather than relying on ad-hoc manual coordination or opaque third-party APIs, every scheduling, spatial indexing, and routing decision is implemented directly using modular Data Structures and Algorithms (DSA).</p>
+      <p>The prototype operates on <strong>Greenfield City</strong>, a simulated urban road network containing 42 junctions, 66 road segments, and a river crossed by three bridges. It combines a live operational dashboard with an interactive <strong>DSA Lab</strong> where evaluators can step through every structure and algorithm in real time.</p>
+
+      <h3 class="sub">1.1 Background and motivation</h3>
+      <p>A substantial portion of edible surplus food is discarded daily because donor availability and NGO demand are separated by both time and geography. Cooked meals and fresh dairy often have a safe shelf life of only a few hours. A naive first-in, first-out (FIFO) queue may hold an urgent meal expiring in 45 minutes behind a dry-goods donation lasting 12 hours. Likewise, straight-line distance is misleading when a river, bridge closure, or traffic restriction separates two buildings.</p>
+      <p>At the same time, real-world dispatch coordinators need transparency: why was a particular donation prioritized? Why was the nearest shelter skipped? Which road route avoids a closed bridge while still arriving before expiry? Answering these questions clearly requires well-chosen, auditable data structures rather than black-box heuristics.</p>
+
+      <h3 class="sub">1.2 Algorithmic basis and design mapping</h3>
+      <p>Each operational requirement of food redistribution maps naturally to a classical data structure or algorithm studied in Semester III:</p>
+      <table>
+        <tr>
+          <th style="width:32%;">Operational Requirement</th>
+          <th style="width:31%;">DSA Structure / Algorithm</th>
+          <th>Role in Food Rescue Network</th>
+        </tr>
+        <tr>
+          <td>Prioritize food closest to spoilage</td>
+          <td>Binary Min-Heap with Position Map</td>
+          <td>Maintains active donations keyed by expiry time; O(1) peek of the most urgent donation and O(log n) updates.</td>
+        </tr>
+        <tr>
+          <td>Find nearby NGOs efficiently</td>
+          <td>Point-Region Quadtree</td>
+          <td>Partitions the 2D city plane into quadrants to prune distant NGOs during expanding radius queries.</td>
+        </tr>
+        <tr>
+          <td>Compute shortest feasible road route</td>
+          <td>Weighted Graph + Dijkstra's Algorithm</td>
+          <td>Models junctions, road speeds, and closures; uses the Min-Heap with decrease-key for O((V + E) log V) routing.</td>
+        </tr>
+        <tr>
+          <td>Select the best eligible NGO</td>
+          <td>Greedy Multi-Criteria Scoring</td>
+          <td>Filters by category, need, capacity, and expiry margin; scores remaining candidates out of 100 points.</td>
+        </tr>
+        <tr>
+          <td>Support linear operations &amp; auditing</td>
+          <td>Stack (LIFO), Queue (FIFO), Linked List</td>
+          <td>Implemented from scratch with unit tests and interactive step-by-step inspection in the DSA Lab.</td>
+        </tr>
+      </table>
+
+      <div class="callout">
+        <strong>Scope note:</strong> Greenfield City, donors, NGOs, road speeds, and the seven-day history are simulated inside the browser (0.5 kg per meal is a planning assumption). All data structures, expiry countdowns, routing calculations, matching scores, and automated tests execute genuinely in real time with no external algorithm libraries.
+      </div>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 2</span></div>
+  </div>
+
+  <!-- ==================== PAGE 3: PROBLEM DEFINITION & OBJECTIVES ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec">2. Problem Definition</h2>
+      <h3 class="sub">2.1 Problem statement</h3>
+      <p>Given a dynamic stream of surplus food donations—each characterized by a donor location, food category, weight (kg), and expiry timestamp—and a set of NGOs with geographic coordinates, accepted categories, remaining need, and free storage capacity, the system must repeatedly decide:</p>
+      <ul>
+        <li>Which available donation must be handled next to minimize spoilage;</li>
+        <li>Which active NGOs lie within a feasible search radius of the donor;</li>
+        <li>Which of those NGOs satisfy category, capacity, and remaining-need constraints; and</li>
+        <li>Whether a valid road path exists that delivers the food before its expiry deadline, accounting for handling time, safety margin, and dynamic road closures.</li>
+      </ul>
+
+      <h3 class="sub">2.2 Why naive or manual approaches are limited</h3>
+      <p>Manual coordination via phone calls or spreadsheets cannot track rapidly changing expiry windows or reserve NGO storage capacity for food already in transit, leading to overfilling or missed deadlines. Scanning every donation linearly on each update takes O(n) time, while scanning every NGO takes O(N) time. Using straight-line distance ignores rivers, bridge closures, and road speed differences, causing vehicles to arrive after food expires.</p>
+
+      <h3 class="sub">2.3 Research question</h3>
+      <p>Under simulated urban constraints with expiring inventory, capacity limits, and road closures, can an integrated pipeline of a Min-Heap, Point-Region Quadtree, Dijkstra's algorithm, and transparent greedy scoring produce fast, deterministic, and explainable redistribution decisions?</p>
+
+      <h2 class="sec" style="margin-top:16px;">3. Objectives</h2>
+      <ul>
+        <li>Process available surplus donations strictly in order of earliest expiry using a custom binary Min-Heap with an ID-to-index position map.</li>
+        <li>Index active NGOs spatially with a Point-Region Quadtree to perform expanding radius queries without scanning all organizations.</li>
+        <li>Compute shortest door-to-door road routes using Dijkstra's algorithm on a weighted adjacency-list graph supporting live road closures.</li>
+        <li>Rank feasible NGOs via a transparent 100-point greedy scoring model while reporting exact rejection reasons for excluded NGOs.</li>
+        <li>Implement foundational linear data structures—<strong>Stack</strong>, <strong>Queue</strong>, and <strong>Linked List</strong>—from scratch with comprehensive unit tests.</li>
+        <li>Provide an interactive, single-file browser application and <strong>DSA Lab</strong> allowing step-by-step inspection of every structure and algorithm.</li>
+      </ul>
+
+      <h3 class="sub">3.1 Scope and exclusions</h3>
+      <table>
+        <tr><th style="width:48%;">Included in Project</th><th>Outside Scope</th></tr>
+        <tr><td>Client-side Min-Heap, Quadtree, Graph/Dijkstra, Greedy Matcher</td><td>Backend server, database hosting, or user authentication</td></tr>
+        <tr><td>Standalone Stack, Queue, and Linked List modules + lab tabs</td><td>Real-world GPS tracking or live traffic API integration</td></tr>
+        <tr><td>Simulated Greenfield City with road closures and live vehicles</td><td>Multi-stop vehicle routing (VRP) or split-lot donations</td></tr>
+        <tr><td>Automated unit tests (47) and headless browser tests (21)</td><td>Commercial deployment or verified real-world meal counts</td></tr>
+      </table>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 3</span></div>
+  </div>
+
+  <!-- ==================== PAGE 4: METHODOLOGY ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec">4. Methodology</h2>
+      <h3 class="sub">4.1 System abstraction</h3>
+      <p>The application separates algorithmic state from React UI rendering. A central engine (<code>src/store/engine.js</code>) owns live instances of the Min-Heap, Quadtree, and Road Graph, ensuring that every user action immediately updates the underlying data structures and persists state to browser <code>localStorage</code>.</p>
+      <table>
+        <tr><th style="width:28%;">Model Element</th><th>Purpose / Representation</th></tr>
+        <tr><td>Donation (Heap node)</td><td>ID, donor, category, weight (kg), expiry timestamp (heap key), lifecycle state.</td></tr>
+        <tr><td>NGO (Quadtree point)</td><td>2D coordinates (x, y), accepted categories, daily need, capacity, reserved incoming kg.</td></tr>
+        <tr><td>Junction V (Graph node)</td><td>42 road intersections across north and south river banks of Greenfield City.</td></tr>
+        <tr><td>Road E (Graph edge)</td><td>66 weighted edges with length, speed (40/30/24 km/h), travel time, and blocked flag.</td></tr>
+        <tr><td>Delivery</td><td>Active route polyline, departure time, ETA, reserved NGO capacity, vehicle progress.</td></tr>
+        <tr><td>Linear structures</td><td>Bounded LIFO <code>Stack</code>, amortized-O(1) FIFO <code>Queue</code>, head/tail singly <code>LinkedList</code>.</td></tr>
+      </table>
+
+      <h3 class="sub">4.2 Proposed end-to-end matching workflow</h3>
+      <table>
+        <tr><th style="width:14%;">Stage</th><th>Function Performed</th></tr>
+        <tr><td>01. Peek</td><td>Inspect the Min-Heap root in O(1) to select the available donation expiring earliest.</td></tr>
+        <tr><td>02. Shortlist</td><td>Query the Quadtree for active NGOs inside an expanding radius (starts at 4 km).</td></tr>
+        <tr><td>03. Filter</td><td>Exclude NGOs that reject the category, have zero remaining need, or lack free capacity.</td></tr>
+        <tr><td>04. Route</td><td>Run single-source Dijkstra once from the donor to compute road paths and travel times.</td></tr>
+        <tr><td>05. Verify</td><td>Check expiry feasibility: <em>travel + 6 min handling + 15 min margin &le; time left</em>.</td></tr>
+        <tr><td>06. Rank</td><td>Score feasible NGOs out of 100 points and present the top recommendation with reasons.</td></tr>
+      </table>
+
+      <div class="fig" style="margin-top:14px;">
+        <svg viewBox="0 0 760 150" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #cbd5e1; background:#f8fafc;">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#13345c" />
+            </marker>
+          </defs>
+          <rect x="16" y="42" width="110" height="58" rx="6" fill="#13345c" />
+          <text x="71" y="67" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="12" font-weight="700">Min-Heap</text>
+          <text x="71" y="84" text-anchor="middle" fill="#ffd000" font-family="Arial" font-size="10">Earliest Expiry</text>
+
+          <line x1="126" y1="71" x2="152" y2="71" stroke="#13345c" stroke-width="2" marker-end="url(#arr)" />
+
+          <rect x="155" y="42" width="112" height="58" rx="6" fill="#13345c" />
+          <text x="211" y="67" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="12" font-weight="700">Quadtree</text>
+          <text x="211" y="84" text-anchor="middle" fill="#ffd000" font-family="Arial" font-size="10">Radius Shortlist</text>
+
+          <line x1="267" y1="71" x2="293" y2="71" stroke="#13345c" stroke-width="2" marker-end="url(#arr)" />
+
+          <rect x="296" y="42" width="110" height="58" rx="6" fill="#1f4f85" />
+          <text x="351" y="67" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="12" font-weight="700">Hard Filters</text>
+          <text x="351" y="84" text-anchor="middle" fill="#e2e8f0" font-family="Arial" font-size="10">Type / Need / Space</text>
+
+          <line x1="406" y1="71" x2="432" y2="71" stroke="#13345c" stroke-width="2" marker-end="url(#arr)" />
+
+          <rect x="435" y="42" width="112" height="58" rx="6" fill="#13345c" />
+          <text x="491" y="67" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="12" font-weight="700">Dijkstra</text>
+          <text x="491" y="84" text-anchor="middle" fill="#ffd000" font-family="Arial" font-size="10">Shortest Road</text>
+
+          <line x1="547" y1="71" x2="573" y2="71" stroke="#13345c" stroke-width="2" marker-end="url(#arr)" />
+
+          <rect x="576" y="42" width="166" height="58" rx="6" fill="#f5b800" stroke="#13345c" stroke-width="1.5" />
+          <text x="659" y="67" text-anchor="middle" fill="#13345c" font-family="Georgia, serif" font-size="12" font-weight="700">Greedy Rank &amp; Dispatch</text>
+          <text x="659" y="84" text-anchor="middle" fill="#13345c" font-family="Arial" font-size="10">100-pt Score + Reserve</text>
+
+          <text x="380" y="128" text-anchor="middle" fill="#334155" font-family="Arial" font-size="10">Lifecycle states: available &rarr; matched &rarr; in transit &rarr; delivered (with hold, undo, cancel, and expiry sweep)</text>
+        </svg>
+        <div class="fig-cap">Figure 1. Conceptual data-structure pipeline and donation lifecycle workflow.</div>
+      </div>
+
+      <p>The engine strictly enforces legal donation state transitions: <code>available &rarr; matched &rarr; in transit &rarr; delivered</code>, with guarded transitions for <code>on hold</code>, <code>cancelled</code>, <code>expired</code>, and pre-dispatch undo.</p>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 4</span></div>
+  </div>
+
+  <!-- ==================== PAGE 5: ALGORITHMIC MECHANISMS ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec" style="border-bottom:none; margin-bottom:2px; font-size:12pt;">4.3 Algorithmic mechanisms and complexity</h2>
+      <p>All algorithms are implemented from scratch in <code>src/dsa/</code> with no external data-structure libraries. This section summarizes the key mechanisms and asymptotic costs.</p>
+
+      <h3 class="sub">Min-Heap, Quadtree, and Dijkstra's Algorithm</h3>
+      <p><strong>Binary Min-Heap (<code>MinHeap.js</code>):</strong> Stored in a flat array with parent <code>&lfloor;(i&minus;1)/2&rfloor;</code> and children <code>2i+1</code>, <code>2i+2</code>. A companion <code>Map</code> stores each item's current array index so cancellation and decrease-key execute in O(log n) without scanning.</p>
+      <p><strong>Point-Region Quadtree (<code>Quadtree.js</code>):</strong> Each leaf holds up to 2 NGOs before splitting into four equal quadrants (NW, NE, SW, SE). Border points are assigned consistently to avoid duplicates, and a depth limit prevents infinite subdivision. Circle queries prune entire non-intersecting subtrees.</p>
+      <p><strong>Dijkstra's Algorithm (<code>Graph.js</code>):</strong> Uses the project's own Min-Heap with decrease-key on the adjacency-list graph. Running Dijkstra <em>once</em> per donor computes routes to every remaining NGO in O((V + E) log V), avoiding a k-fold multiplier.</p>
+
+      <h3 class="sub">Greedy multi-criteria scoring rule</h3>
+      <p>Every NGO that passes hard feasibility rules is scored out of 100 points using five weighted factors:</p>
+      <div class="eq">S = 30 &middot; Need + 25 &middot; DeliveryTime + 20 &middot; ShelfLife + 15 &middot; Headroom + 10 &middot; Proximity</div>
+      <p>Here <em>Need</em> = min(1, remainingNeed / quantity), <em>DeliveryTime</em> = 1 &minus; minutes / 60, <em>ShelfLife</em> = timeLeftAtArrival / timeLeftNow, <em>Headroom</em> = spaceLeftAfterDelivery / capacity, and <em>Proximity</em> = 1 &minus; straightLineDist / searchRadius. Earlier matches are not revisited (greedy heuristic).</p>
+
+      <h3 class="sub">Linear data structures (<code>Stack.js</code>, <code>Queue.js</code>, <code>LinkedList.js</code>)</h3>
+      <p>To ensure complete coverage of foundational Semester III structures, three standalone modules were added: a bounded/unbounded LIFO <strong>Stack</strong> (O(1) push/pop/peek), a head-pointer FIFO <strong>Queue</strong> with automatic compaction (O(1) amortized dequeue), and a singly <strong>Linked List</strong> with head and tail pointers (O(1) append/prepend/removeFirst).</p>
+
+      <table>
+        <tr>
+          <th style="width:32%;">Operation / Structure</th>
+          <th style="width:34%;">Time Complexity</th>
+          <th>Extra Space</th>
+        </tr>
+        <tr><td>Min-Heap peek / insert / extract</td><td>O(1) peek, O(log n) update</td><td>O(n) position map</td></tr>
+        <tr><td>Quadtree insert / radius query</td><td>O(log N) avg, O(log N + k) query</td><td>O(k) output</td></tr>
+        <tr><td>Dijkstra shortest path (once/donor)</td><td>O((V + E) log V)</td><td>O(V) distances/prev</td></tr>
+        <tr><td>Candidate ranking (greedy)</td><td>O(k log k)</td><td>O(k)</td></tr>
+        <tr><td><strong>Complete match pipeline</strong></td><td><strong>O(log N + k log k + (V + E) log V)</strong></td><td><strong>O(V + k)</strong></td></tr>
+        <tr><td>Stack / Queue / Linked List</td><td>O(1) push/pop, enq/deq, append/prepend</td><td>O(n)</td></tr>
+      </table>
+      <div class="fig-cap" style="margin-top:-4px;">Table 1. Time and space complexity of implemented structures (n = donations, N = NGOs, k = shortlisted, V = junctions, E = roads).</div>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 5</span></div>
+  </div>
+
+  <!-- ==================== PAGE 6: PROJECT EXECUTION & TOOLS ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec">5. Project Execution</h2>
+      <h3 class="sub">5.1 Prototype planning and design</h3>
+      <p>The project was structured as a modular, client-side web application using Vite and React 19. Keeping the algorithmic core completely independent of React allows the exact same code to be executed in Node.js unit tests, benchmark scripts, and live browser sessions. State updates persist automatically in <code>localStorage</code> with corruption fallback to clean sample data.</p>
+
+      <h3 class="sub">5.2 Development workstreams</h3>
+      <table>
+        <tr><th style="width:10%;">Stage</th><th style="width:45%;">Activity</th><th>Output</th></tr>
+        <tr><td>1</td><td>Define surplus food domain &amp; expiry rules</td><td>State machine &amp; feasibility rules</td></tr>
+        <tr><td>2</td><td>Build city road graph &amp; sample dataset</td><td>42 junctions, 66 roads, 3 bridges</td></tr>
+        <tr><td>3</td><td>Implement Min-Heap, Quadtree, Dijkstra &amp; matcher</td><td>Modular <code>src/dsa/</code> core library</td></tr>
+        <tr><td>4</td><td>Add Stack, Queue, and Linked List modules</td><td>Complete linear + non-linear DSA set</td></tr>
+        <tr><td>5</td><td>Develop UI pages &amp; interactive DSA Lab</td><td>8 screens including 7-tab DSA Lab</td></tr>
+        <tr><td>6</td><td>Verify with tests &amp; scaling benchmarks</td><td>47/47 unit tests, 21/21 e2e checks</td></tr>
+      </table>
+
+      <h2 class="sec" style="margin-top:16px;">6. Tools and Techniques Used</h2>
+      <p>All data structures and graph algorithms are custom-written in ES modules. External packages handle only UI rendering, icons, charts, and build tooling:</p>
+      <table>
+        <tr><th style="width:36%;">Tool / Technique</th><th>Purpose</th></tr>
+        <tr><td>Vite 8 + <code>vite-plugin-singlefile</code></td><td>Fast dev server with HMR and single-file offline build (<code>dist/index.html</code>)</td></tr>
+        <tr><td>React 19 + CSS3</td><td>Component-based UI for Dashboard, Donors, NGOs, Matching, Map, Deliveries, Analytics, Lab</td></tr>
+        <tr><td>Recharts</td><td>Bar charts for daily rescued weight and category distribution</td></tr>
+        <tr><td>lucide-react</td><td>Lightweight vector icons across navigation and status indicators</td></tr>
+        <tr><td>Node.js Test Runner (<code>node:test</code>)</td><td>47 automated unit and randomized property tests</td></tr>
+        <tr><td>Playwright Core (Chromium/Edge)</td><td>21 offline end-to-end browser verification checks</td></tr>
+        <tr><td>Custom DSA Modules (<code>src/dsa/</code>)</td><td>MinHeap, Quadtree, Graph/Dijkstra, Greedy Matcher, Stack, Queue, LinkedList</td></tr>
+      </table>
+
+      <p>The single-file production bundle runs directly from disk or localhost with zero internet dependency after installation, making it robust and reliable for classroom evaluation and live demonstrations.</p>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 6</span></div>
+  </div>
+
+  <!-- ==================== PAGE 7: PROTOTYPE (DASHBOARD) ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec">7. Prototype (Software)</h2>
+      <h3 class="sub">7.1 Overview of the Food Rescue Network dashboard</h3>
+      <div class="fig">
+        <img src="screenshots/01-dashboard.png" alt="Food Rescue Network dashboard" />
+        <div class="fig-cap">Figure 2. Food Rescue Network dashboard displaying live KPIs, Greenfield City map, and expiring-first Min-Heap queue.</div>
+      </div>
+      <p>The dashboard serves as the coordinator's command center. At the top, seven KPI cards summarize total donations, available food in kg, estimated meals distributed (at 0.5 kg/meal), rescued food, active NGOs, pending deliveries, and near-expiry alerts. Below, the live Greenfield City map plots donors, NGOs, bridges, and active delivery vehicles alongside the Min-Heap ordered <em>Expiring first</em> list.</p>
+
+      <h3 class="sub">7.2 Interface elements</h3>
+      <table>
+        <tr><th style="width:32%;">Visible Element</th><th>Purpose / Interpretation</th></tr>
+        <tr><td>Sidebar navigation</td><td>Instant access to Dashboard, Donors, NGOs, Matching, City map, Deliveries, Analytics, and DSA Lab.</td></tr>
+        <tr><td>KPI summary strip</td><td>Live totals recalculated automatically from the engine state on every tick or dispatch.</td></tr>
+        <tr><td>Live network map</td><td>Displays donors, shelters, river bridges, road closures, and moving vehicles on Dijkstra routes.</td></tr>
+        <tr><td>Expiring first panel</td><td>Reads directly from the Min-Heap order with live wall-clock countdowns.</td></tr>
+        <tr><td>Charts &amp; activity feed</td><td>Recharts bar charts for rescued categories and a real-time log of heap, quadtree, and matching decisions.</td></tr>
+      </table>
+
+      <p>Every action—adding a donation, putting food on hold, closing a bridge, or moving an NGO—updates the underlying data structures immediately, keeping visual output and algorithmic state strictly synchronized.</p>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 7</span></div>
+  </div>
+
+  <!-- ==================== PAGE 8: PROTOTYPE (MATCHING & DSA LAB) ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h3 class="sub" style="margin-top:0; font-size:12.5pt;">7.3 Matching view and interactive DSA Lab</h3>
+      <div class="fig-dual">
+        <div>
+          <img src="screenshots/05-matching.png" alt="Matching view" />
+          <div class="fig-cap">Figure 3a. Greedy matching with score breakdown and rejection reasons.</div>
+        </div>
+        <div>
+          <img src="screenshots/13-lab-dijkstra-path.png" alt="DSA Lab Dijkstra path" />
+          <div class="fig-cap">Figure 3b. DSA Lab step-through of Dijkstra shortest road path.</div>
+        </div>
+      </div>
+      <p>The Matching screen (Figure 3a) executes the complete pipeline for the Min-Heap root, displaying the recommended NGO, its 100-point score breakdown, and exact rejection reasons for skipped candidates. The <strong>DSA Lab</strong> (Figure 3b) provides seven interactive tabs: <em>Min-heap</em>, <em>Quadtree</em>, <em>Dijkstra</em>, <em>Greedy matching</em>, <em>Stack</em>, <em>Queue</em>, and <em>Linked list</em>—allowing playback and live manipulation without altering saved data.</p>
+
+      <div class="fig" style="margin:8px 0;">
+        <img src="screenshots/11-lab-quadtree.png" alt="DSA Lab Quadtree" style="max-height:190px;" />
+        <div class="fig-cap">Figure 3c. Point-Region Quadtree spatial partition and radius pruning visualization in DSA Lab.</div>
+      </div>
+
+      <h3 class="sub">7.4 Intended demonstration sequence</h3>
+      <ul>
+        <li>Open the <strong>Dashboard</strong> to review live expiry countdowns, KPIs, and the Greenfield City network.</li>
+        <li>Go to <strong>Matching</strong> to inspect how the earliest-expiring donation (e.g., Spice Route Kitchen, 32 kg) skips a nearer full NGO (Evergreen Senior Care, 14 kg free) and chooses Open Door Night Shelter (78 pts) over cross-river Asha Shelter Home (69 pts).</li>
+        <li>Close a river bridge on the <strong>City map</strong> and verify that waiting deliveries reroute dynamically around the closure.</li>
+        <li>Open the <strong>DSA Lab</strong> to step through Min-Heap, Quadtree, Dijkstra, Stack (Push/Pop), Queue (Enqueue/Dequeue), and Linked List (Append/Prepend/Remove Head).</li>
+      </ul>
+      <div class="callout">
+        <strong>Transparency guarantee:</strong> No recommendation is issued silently. Every feasible score component and every rejected NGO reason is shown directly on screen so the coordinator can accept, decline, or undo any match.
+      </div>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 8</span></div>
+  </div>
+
+  <!-- ==================== PAGE 9: RESULTS AND DISCUSSION ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec">8. Results and Discussion</h2>
+      <h3 class="sub">8.1 Measured scaling benchmarks (<code>npm run bench</code>)</h3>
+      <p>Automated benchmarks quantify why the Min-Heap and Quadtree outperform naive linear scans as the system scales:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <table>
+          <tr><th>Donations (n)</th><th>Min-Heap</th><th>Linear Scan</th></tr>
+          <tr><td>1,000</td><td>7.7 ms</td><td>2.9 ms</td></tr>
+          <tr><td>4,000</td><td>13.6 ms</td><td>39.7 ms</td></tr>
+          <tr><td>16,000</td><td><strong>67.9 ms</strong></td><td>1,063.9 ms</td></tr>
+        </table>
+        <table>
+          <tr><th>NGOs (N)</th><th>Quadtree Tested</th><th>Full Scan</th></tr>
+          <tr><td>100</td><td>5</td><td>100</td></tr>
+          <tr><td>1,000</td><td>19</td><td>1,000</td></tr>
+          <tr><td>10,000</td><td>102</td><td>10,000</td></tr>
+          <tr><td>50,000</td><td><strong>443</strong></td><td>50,000</td></tr>
+        </table>
+      </div>
+      <p>For small inputs (1,000 donations), linear scanning can be slightly faster due to heap bookkeeping overhead; as volume reaches 16,000 donations, the Min-Heap is over <strong>15&times; faster</strong>. Similarly, the Quadtree inspects fewer than <strong>1%</strong> of points at 50,000 NGOs.</p>
+
+      <h3 class="sub">8.2 Automated test verification summary</h3>
+      <table>
+        <tr><th style="width:28%;">Test Suite</th><th style="width:12%;">Passed</th><th>What Is Verified</th></tr>
+        <tr><td>Min-Heap</td><td>7 / 7</td><td>Order, peek, removals, key updates, duplicates, 2,000 random ops vs. sorted list.</td></tr>
+        <tr><td>Quadtree</td><td>7 / 7</td><td>Splitting, border uniqueness, identical coords, 200 random queries vs. brute force.</td></tr>
+        <tr><td>Graph &amp; Dijkstra</td><td>8 / 8</td><td>Known shortest path, closures, negative weights, random tests vs. Bellman-Ford.</td></tr>
+        <tr><td>Stack, Queue, Linked List</td><td>3 / 3</td><td>LIFO/FIFO ordering, bounded stack, queue compaction, head/tail list removal.</td></tr>
+        <tr><td>Engine, matching &amp; state</td><td>22 / 22</td><td>Expiry sweep, validation, capacity reservation, rerouting, undo, persistence.</td></tr>
+        <tr><td><strong>Total Unit Tests</strong></td><td><strong>47 / 47</strong></td><td>All tests pass via <code>npm test</code> in under 0.4 seconds.</td></tr>
+      </table>
+
+      <h3 class="sub">8.3 Evaluation metrics and limitations</h3>
+      <table>
+        <tr><th style="width:30%;">Metric</th><th style="width:42%;">Definition</th><th>Observed Interpretation</th></tr>
+        <tr><td>Meals distributed</td><td>Total kg rescued &divide; 0.5 kg/meal</td><td>Planning estimate for sample data</td></tr>
+        <tr><td>Route optimality</td><td>Dijkstra cost vs. Bellman-Ford</td><td>Exact match across random closures</td></tr>
+        <tr><td>Vehicle tracking</td><td>On-screen vehicle distance to route</td><td>Within 3 map units (~30 m) in e2e checks</td></tr>
+      </table>
+      <ul>
+        <li>Each donation currently goes to one NGO (no split-lot deliveries) and each vehicle completes one trip.</li>
+        <li>Greedy matching optimizes each donation locally and does not guarantee global optimality across all donations simultaneously.</li>
+        <li>Vehicles already in transit keep their assigned route when a road closes; waiting deliveries are rerouted automatically.</li>
+      </ul>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 9</span></div>
+  </div>
+
+  <!-- ==================== PAGE 10: CONCLUSION, OUTCOME & REFERENCES ==================== -->
+  <div class="page">
+    <div class="r-head">Food Rescue Network | Data Structures and Algorithms</div>
+    <div class="content">
+      <h2 class="sec">9. Conclusion</h2>
+      <p>Food Rescue Network demonstrates how classical Data Structures and Algorithms work together to solve a meaningful logistics problem. The Min-Heap prioritizes what is most urgent, the Point-Region Quadtree narrows who is nearby, Dijkstra's algorithm identifies who is reachable by road before expiry, and greedy scoring ranks eligible candidates transparently. Standalone Stack, Queue, and Linked List implementations complete the Semester III toolkit inside an interactive, testable, and offline-capable web application.</p>
+
+      <h2 class="sec" style="margin-top:12px;">10. Outcome of the Work</h2>
+      <table>
+        <tr><th style="width:42%;">Deliverable</th><th>Status</th></tr>
+        <tr><td>Interactive Food Rescue Network web prototype</td><td>Completed &amp; verified in live browser</td></tr>
+        <tr><td>DSA Lab (Heap, Quadtree, Dijkstra, Matching, Stack, Queue, List)</td><td>Completed with zero console errors</td></tr>
+        <tr><td>Automated unit test suite (<code>npm test</code>)</td><td>47 / 47 tests passing</td></tr>
+        <tr><td>Headless browser checks (<code>npm run test:e2e</code>)</td><td>21 / 21 checks passing (core app)</td></tr>
+        <tr><td>Single-file production build (<code>dist/index.html</code>)</td><td>Built cleanly via Vite</td></tr>
+        <tr><td>Commercial deployment / patent / publication</td><td>Not claimed (educational project)</td></tr>
+      </table>
+
+      <h3 class="sub">10.1 Future scope</h3>
+      <ul>
+        <li>Support splitting large donations across multiple nearby NGOs with partial capacity.</li>
+        <li>Compare greedy matching against global optimization such as min-cost max-flow.</li>
+        <li>Extend routing to multi-stop Vehicle Routing (VRP) and A* search on OpenStreetMap road data.</li>
+        <li>Add a shared backend database, role-based logins, and push notifications for donors and NGOs.</li>
+      </ul>
+
+      <h3 class="sub">10.2 Learning outcomes</h3>
+      <p>The project strengthened practical proficiency in priority queues, spatial trees, weighted graph shortest paths, linear data structures, complexity trade-offs, randomized property testing, and building transparent interactive software.</p>
+
+      <h2 class="sec" style="margin-top:12px;">References</h2>
+      <div class="refs">
+        <p>[1] Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to Algorithms</em> (4th ed.). MIT Press.</p>
+        <p>[2] Finkel, R. A., &amp; Bentley, J. L. (1974). Quad Trees: A Data Structure for Retrieval on Composite Keys. <em>Acta Informatica</em>, 4(1), 1–9.</p>
+        <p>[3] Dijkstra, E. W. (1959). A Note on Two Problems in Connexion with Graphs. <em>Numerische Mathematik</em>, 1(1), 269–271.</p>
+        <p>[4] Bellman, R. (1958). On a Routing Problem. <em>Quarterly of Applied Mathematics</em>, 16(1), 87–90.</p>
+        <p>[5] Food Rescue Network Project Team (2026). Source code, automated test suite, and benchmark outputs. RV College of Engineering, Bengaluru.</p>
+      </div>
+
+      <div class="callout" style="margin-top:8px; font-size:9pt;">
+        <strong>Evidence note:</strong> Screenshots (Figures 2–3c) were captured directly from the running Food Rescue Network application. Benchmark values and test pass counts reflect outputs recorded from <code>npm run bench</code> and <code>npm test</code> on the project repository.
+      </div>
+    </div>
+    <div class="r-foot"><span>RV College of Engineering</span><span>Experiential Learning</span><span class="pg">Page 10</span></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Rescue Network — RVCE Poster</title>
+  <style>
+    @page { size: A3 portrait; margin: 5mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif !important; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      color: #141c2b;
+      font-family: 'Times New Roman', Times, serif;
+      font-variant-numeric: lining-nums;
+    }
+    .poster {
+      width: 100%;
+      height: 409mm;
+      border: 3px solid #13345c;
+      padding: 8mm 8mm 7mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #13345c;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      position: relative;
+      gap: 12px;
+    }
+    .logo-wrap {
+      width: 104px;
+      height: 94px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .header-center {
+      flex: 1;
+      text-align: center;
+      padding: 0 6px;
+    }
+    .header-center .college {
+      font-size: 20.5px;
+      font-weight: 700;
+      color: #13345c;
+      margin-bottom: 3px;
+      letter-spacing: 0.2px;
+    }
+    .header-center h1 {
+      font-size: 22px;
+      line-height: 1.2;
+      color: #7c3f00;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .header-center .team {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 13.8px;
+      font-weight: 700;
+      color: #13345c;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .header-center .team .sep {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+    .motto {
+      width: 104px;
+      text-align: right;
+      align-self: flex-start;
+      font-size: 10px;
+      font-style: italic;
+      color: #13345c;
+      font-weight: 600;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    /* MAIN TWO-COLUMN GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7.5mm;
+      flex: 1;
+      min-height: 0;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      min-height: 0;
+    }
+
+    /* CARDS */
+    .card {
+      border: 1.5px solid #13345c;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card.grow {
+      flex: 1;
+    }
+    .card-title {
+      background: linear-gradient(180deg, #ffd000 0%, #f5b800 100%);
+      color: #13345c;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-align: center;
+      padding: 4.5px 10px;
+      border-bottom: 1.5px solid #13345c;
+      letter-spacing: 0.2px;
+    }
+    .card-body {
+      padding: 8px 11px;
+      font-size: 12.2px;
+      line-height: 1.42;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1a2433;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card-body.top {
+      justify-content: flex-start;
+    }
+    .card-body p {
+      text-align: justify;
+    }
+    ul {
+      padding-left: 17px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* METHODOLOGY STEPS */
+    .step {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #13345c;
+      background: #f5f8fc;
+      padding: 6px 9px;
+      margin-bottom: 5.5px;
+      font-size: 11.4px;
+      line-height: 1.32;
+    }
+    .step:last-of-type { margin-bottom: 6px; }
+    .step .stitle {
+      font-weight: 700;
+      color: #13345c;
+      font-size: 12px;
+      margin-bottom: 1px;
+    }
+    .step .stitle span {
+      margin-right: 6px;
+      font-family: 'Georgia', serif;
+    }
+    .meth-note {
+      font-size: 11.1px;
+      text-align: center;
+      color: #13345c;
+      font-weight: 600;
+      padding-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* TABLES */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.3px;
+      line-height: 1.32;
+    }
+    th {
+      background: #dfe8f3;
+      color: #13345c;
+      font-weight: 700;
+      text-align: left;
+      padding: 5.5px 7px;
+      border-bottom: 1.5px solid #13345c;
+      border-right: 1px solid #c3d0e0;
+    }
+    th:last-child { border-right: none; }
+    td {
+      padding: 5.5px 7px;
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* FIGURES */
+    .img-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 5px;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 270px;
+      object-fit: contain;
+      border: 1.2px solid #94a3b8;
+      background: #ffffff;
+    }
+    .caption {
+      font-size: 10.6px;
+      color: #334155;
+      margin-top: 4px;
+      font-style: italic;
+      text-align: center;
+      font-family: 'Georgia', serif;
+    }
+
+    /* BOTTOM REFERENCES */
+    .refs-card .card-body {
+      padding: 6px 12px;
+      font-size: 10.3px;
+      line-height: 1.38;
+      font-family: 'Georgia', serif;
+      color: #1a2433;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-wrap">
+        <img src="rv_logo.png" alt="RV College of Engineering Logo" style="width:94px; height:94px; object-fit:contain;" />
+      </div>
+
+      <div class="header-center">
+        <div class="college">RV College of Engineering, Bengaluru – 560059.</div>
+        <h1>Food Rescue Network: Real-Time DSA-Driven Surplus<br />Food Redistribution &amp; Route Optimization</h1>
+        <div class="team">
+          <span>Satyendra Nayak K (1RV25CI165)</span>
+          <span class="sep">|</span>
+          <span>Shrivishnu S P (1RV25CI173)</span>
+          <span class="sep">|</span>
+          <span>Rohan Satish Dodwad (1RV25CI149)</span>
+        </div>
+        <div style="font-size:13.2px; font-weight:700; color:#7c3f00; margin-top:4px;">Evaluator: Prof. Rajesh R M</div>
+      </div>
+
+      <div class="motto">Go, change the world</div>
+    </div>
+
+    <!-- TWO COLUMNS -->
+    <div class="grid">
+      <!-- LEFT COLUMN -->
+      <div class="col">
+        <div class="card">
+          <div class="card-title">Introduction</div>
+          <div class="card-body">
+            <p>Perishable surplus food from restaurants, bakeries, and supermarkets often spoils before reaching communities in need. <strong>Food Rescue Network</strong> models a real-time redistribution pipeline built entirely with core Data Structures and Algorithms—Min-Heap, Point-Region Quadtree, Weighted Graph with Dijkstra, Stack, Queue, and Linked List—to prioritize expiring food, locate nearby NGOs, and compute shortest road routes.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Problem Definition</div>
+          <div class="card-body">
+            <p>Each surplus donation carries a strict expiry deadline, food category, and weight. Conventional first-come-first-served dispatch wastes food nearing spoilage and ignores road closures or NGO storage capacity. The system must select the most urgent donation, shortlist feasible nearby NGOs, and route delivery vehicles before expiry—transparently and deterministically.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Objectives</div>
+          <div class="card-body">
+            <ul>
+              <li>Prioritize surplus donations by earliest expiry using a Min-Heap.</li>
+              <li>Index NGOs spatially with a Point-Region Quadtree for fast radius queries.</li>
+              <li>Compute shortest road paths around closures using Dijkstra's algorithm.</li>
+              <li>Rank feasible NGOs with a transparent greedy scoring model (100-point scale).</li>
+              <li>Provide an interactive DSA Lab for Heap, Quadtree, Dijkstra, Stack, Queue, and Linked List.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card grow">
+          <div class="card-title">Methodology</div>
+          <div class="card-body top">
+            <div class="step">
+              <div class="stitle"><span>01</span>Prioritize by Expiry (Min-Heap)</div>
+              Track active donations in O(log n) with a position map; peek the earliest-expiring root in O(1).
+            </div>
+            <div class="step">
+              <div class="stitle"><span>02</span>Spatial Shortlist (Quadtree)</div>
+              Query active NGOs within an expanding radius (starting at 4 km) without scanning all organizations.
+            </div>
+            <div class="step">
+              <div class="stitle"><span>03</span>Road Routing (Graph + Dijkstra)</div>
+              Run single-source Dijkstra on the 42-junction, 66-road city graph avoiding blocked segments and rivers.
+            </div>
+            <div class="step">
+              <div class="stitle"><span>04</span>Greedy Matching &amp; Scoring</div>
+              Filter by category, need, capacity, and expiry margin; rank feasible NGOs on a weighted 100-point scale.
+            </div>
+            <div class="step">
+              <div class="stitle"><span>05</span>Linear Structures &amp; Live Lab</div>
+              Support LIFO history (Stack), FIFO dispatch buffering (Queue), and node chains (Linked List) in DSA Lab.
+            </div>
+            <div class="meth-note">
+              Urgency orders the queue; spatial pruning narrows candidates;<br />
+              Dijkstra verifies road feasibility before expiry.
+            </div>
+          </div>
+        </div>
+
+        <div class="card grow">
+          <div class="card-title">Food Rescue Network Interface</div>
+          <div class="card-body">
+            <div class="img-wrap">
+              <img src="screenshots/01-dashboard.png" alt="Food Rescue Network Dashboard" />
+              <div class="caption">Figure 1. Live network dashboard with expiring-first queue, Greenfield City map, and KPIs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col">
+        <div class="card">
+          <div class="card-title">Tools Used</div>
+          <div class="card-body" style="padding:0;">
+            <table>
+              <tr><th style="width:43%;">Tool / Technique</th><th>Purpose</th></tr>
+              <tr><td>Vite + React 19 / CSS</td><td>Interactive browser interface &amp; single-file build</td></tr>
+              <tr><td>Min-Heap (Position Map)</td><td>O(1) expiry peek, O(log n) insert/update/remove</td></tr>
+              <tr><td>Point-Region Quadtree</td><td>O(log N + k) spatial radius lookup for NGOs</td></tr>
+              <tr><td>Weighted Graph + Dijkstra</td><td>Shortest road routing &amp; closure rerouting</td></tr>
+              <tr><td>Stack / Queue / Linked List</td><td>LIFO, FIFO, and node-chain operations in DSA Lab</td></tr>
+              <tr><td>Node Test Runner &amp; Playwright</td><td>47 unit tests &amp; 21 end-to-end browser checks</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="card grow">
+          <div class="card-title">Results and Discussions</div>
+          <div class="card-body top">
+            <p style="margin-bottom:4px;">The prototype simulates Greenfield City (42 junctions, 66 roads, 3 bridges) with real-time expiry countdowns, road closures, and live vehicle dispatch. All <strong>47/47 unit tests</strong> (including randomized heap, quadtree, Dijkstra vs. Bellman-Ford, and linear structure tests) pass. At 16,000 donations, the Min-Heap finishes in <strong>67.9 ms</strong> versus <strong>1,063.9 ms</strong> for a linear scan; at 50,000 NGOs, the Quadtree checks <strong>443</strong> points versus 50,000.</p>
+            <div class="img-wrap">
+              <img src="screenshots/13-lab-dijkstra-path.png" alt="DSA Lab Dijkstra shortest path" />
+              <div class="caption">Figure 2. Interactive DSA Lab showing the computed Dijkstra shortest path across Greenfield City.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Evaluation Criteria</div>
+          <div class="card-body" style="padding:0;">
+            <table>
+              <tr><th style="width:38%;">Metric</th><th>Definition</th></tr>
+              <tr><td>Meals distributed</td><td>Total rescued kg ÷ 0.5 kg per meal assumption</td></tr>
+              <tr><td>Expiry rescue rate (%)</td><td>Donations delivered before expiry ÷ total processed</td></tr>
+              <tr><td>Spatial pruning ratio</td><td>Quadtree points tested vs. full linear scan</td></tr>
+              <tr><td>Route optimality</td><td>Dijkstra path cost vs. Bellman-Ford baseline</td></tr>
+              <tr><td>Test pass rate</td><td>Automated unit (47/47) &amp; browser checks (21/21)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Conclusions</div>
+          <div class="card-body">
+            <p>Combining a Min-Heap, Point-Region Quadtree, and Dijkstra's algorithm delivers fast, deterministic surplus food matching and routing. Incorporating Stack, Queue, and Linked List modules completes the core DSA toolkit for transparent educational inspection and simulation—without relying on external algorithmic libraries.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Outcome of the Work</div>
+          <div class="card-body">
+            <ul>
+              <li>Interactive Food Rescue Network web prototype &amp; offline build.</li>
+              <li>Comprehensive DSA Lab: Heap, Quadtree, Dijkstra, Matching, Stack, Queue, List.</li>
+              <li>47 passing automated unit tests &amp; measured scaling benchmarks.</li>
+              <li>Educational simulation only; no commercial deployment or live NGO claim.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card refs-card">
+          <div class="card-title">References</div>
+          <div class="card-body" style="padding:7px 10px; font-size:9.8px; line-height:1.38;">
+            <p style="margin-bottom:3px; text-align:left;">[1] Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to Algorithms</em>, 4th ed., MIT Press.</p>
+            <p style="margin-bottom:3px; text-align:left;">[2] Finkel, R. A., &amp; Bentley, J. L. (1974). Quad Trees: A Data Structure for Retrieval on Composite Keys. <em>Acta Informatica</em>, 4(1), 1–9.</p>
+            <p style="margin-bottom:3px; text-align:left;">[3] Dijkstra, E. W. (1959). A Note on Two Problems in Connexion with Graphs. <em>Numerische Mathematik</em>, 1(1), 269–271.</p>
+            <p style="margin-bottom:0; text-align:left;">[4] Food Rescue Network Project Team (2026). Source code, automated test suite, and benchmark logs. RV College of Engineering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
